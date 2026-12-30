@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "batch-renamer"
+version = "1.0.1"
+description = "安全、可预览、可撤销的 Windows 批量重命名桌面工具"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Batch Renamer contributors" }]
+keywords = ["batch-rename", "file-renamer", "tkinter", "windows", "desktop-app"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Desktop Environment :: File Managers",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.gui-scripts]
+batch-renamer = "batch_renamer.app:main"
+
+[tool.setuptools.packages.find]
+include = ["batch_renamer*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra -s"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = [
+    "build",
+    "dist",
+    "release",
+    ".venv",
+    "pytest-of-*",
+    ".pytest-tmp",
+    ".build-tmp",
+    ".batch-renamer-data",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/package_release.py" = ["E402"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["batch_renamer"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
